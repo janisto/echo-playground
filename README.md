@@ -29,7 +29,7 @@ and production-shaped verification without pretending to be a complete productio
 - Generated and embedded OpenAPI 3.1.2 JSON with all fourteen portable operations, matched YAML, and SRI-pinned Swagger UI
 - Public RFC 9727 API catalog and same-build API usage guides for agent consumers
 - A separate minimal Google Functions Framework example
-- Required CI checks for both Go modules, emulators, race detection, vulnerabilities, generated artifacts, and the final image
+- Required CI checks for both Go modules, emulators, race detection, generated artifacts, and the final image
 
 ## HTTP contract
 
@@ -133,11 +133,11 @@ paths, queries, and fragments are rejected. Enabled CORS permits and exposes `X-
 
 | Command | Scope |
 |---|---|
-| `just check` | Workflows, OpenAPI, formatting, lint, module tidiness, modernization, builds, coverage, and vulnerabilities |
+| `just check` | Workflows, OpenAPI, formatting, lint, module tidiness, modernization, builds, and coverage |
 | `just qa` | Tidy, apply safe lint fixes, and run the complete quality gate |
 | `just build`, `just test`, `just lint` | Run the named check for both modules |
 | `just coverage` | Test both modules and generate separate coverage reports |
-| `just test-race`, `just vuln` | Race-test or vulnerability-scan both modules |
+| `just test-race`, `just vuln` | Race-test or manually vulnerability-scan both modules |
 | `just mutation` | Mutation-test both modules with Gremlins |
 | `just mutation-app`, `just mutation-functions` | Mutation-test one module |
 | `just fuzz [target] [duration] [package]` | Fuzz one root-module target for a bounded duration |
@@ -343,14 +343,14 @@ release workflow rather than `latest`.
 ## CI
 
 GitHub Actions preserve required `ci` and `lint` checks from GitHub Actions. The pure `lint` workflow checks formatting
-and lint rules in both Go modules with minimal setup. Application CI checks module consistency and native vulnerabilities
+and lint rules in both Go modules with minimal setup. Application CI checks module consistency
 before builds, coverage, race tests, bounded fuzzing, Functions smoke, required Firebase emulators, generated OpenAPI,
 and container smoke. Independent actionlint and one read-only offline pedantic zizmor job also feed `ci`; every mandatory
 job must succeed. Available coverage artifacts are retained after failures.
 
 Actions use reviewed full release tags. Dependabot keeps scheduled version updates and simple verified minor/patch
-auto-merge behind required checks. Dependabot security alerts and automated security updates are disabled; native
-`govulncheck`, workflow scanners, and independent repository security protections remain in use.
+auto-merge behind required checks. Dependabot security alerts and automated security updates are disabled. Run
+`just vuln` separately for dependency and Go toolchain advisories.
 
 ## Contributing
 

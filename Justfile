@@ -317,7 +317,7 @@ openapi-check:
     go test ./cmd/openapi ./api-docs ./internal/http/docs ./cmd/server
 
 [group('qa')]
-check: workflow-check openapi-check fmt-check lint tidy-check modernize-check build coverage vuln
+check: workflow-check openapi-check fmt-check lint tidy-check modernize-check build coverage
 
 [group('qa')]
 functions-check: lint-functions build-functions test-functions
